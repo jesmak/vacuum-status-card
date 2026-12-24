@@ -1,0 +1,6 @@
+{
+    "name": "Vacuum status card",
+    "render_readme": true,
+    "filename": "vacuum-status-card.js",
+    "homeassistant": "2026.9.3"
+}

@@ -1,0 +1,608 @@
+{
+    "clock": "2026-07-15T13:20:00+03:00",
+    "files": ["docs/map.png", "docs/picture-map.svg"],
+    "states": {
+        "vacuum.rosie": {
+            "state": "docked",
+            "attributes": {
+                "friendly_name": "Rosie",
+                "supported_features": 29244,
+                "fan_speed": "medium",
+                "fan_speed_list": ["low", "medium", "high", "max"]
+            }
+        },
+        "vacuum.robbie": {
+            "state": "docked",
+            "attributes": {
+                "friendly_name": "Robbie",
+                "supported_features": 31292,
+                "fan_speed": "balanced",
+                "fan_speed_list": ["quiet", "balanced", "turbo", "max"]
+            }
+        },
+        "camera.rosie_map_data": {
+            "state": "idle",
+            "attributes": {
+                "friendly_name": "Rosie Map data",
+                "entity_picture": "/local/map.png"
+            }
+        },
+        "sensor.rosie_battery": {
+            "state": "100",
+            "attributes": {
+                "friendly_name": "Rosie Battery",
+                "device_class": "battery",
+                "unit_of_measurement": "%"
+            }
+        },
+        "sensor.rosie_area": {
+            "state": "583000",
+            "attributes": {
+                "friendly_name": "Rosie Cleaned area",
+                "unit_of_measurement": "cm²"
+            }
+        },
+        "sensor.rosie_time": {
+            "state": "3240",
+            "attributes": {
+                "friendly_name": "Rosie Cleaning time",
+                "unit_of_measurement": "s"
+            }
+        },
+        "sensor.rosie_count": {
+            "state": "212",
+            "attributes": {
+                "friendly_name": "Rosie Total count"
+            }
+        },
+        "sensor.rosie_error": {
+            "state": "No error",
+            "attributes": {
+                "friendly_name": "Rosie Error"
+            }
+        },
+        "sensor.rosie_filter": {
+            "state": "5400",
+            "attributes": {
+                "friendly_name": "Rosie Filter",
+                "unit_of_measurement": "min"
+            }
+        },
+        "button.rosie_filter_reset": {
+            "state": "unknown",
+            "attributes": {
+                "friendly_name": "Rosie Reset filter"
+            }
+        },
+        "sensor.rosie_sensors": {
+            "state": "900",
+            "attributes": {
+                "friendly_name": "Rosie Sensor cleaning",
+                "unit_of_measurement": "min"
+            }
+        },
+        "button.rosie_sensors_reset": {
+            "state": "unknown",
+            "attributes": {
+                "friendly_name": "Rosie Reset sensor cleaning"
+            }
+        },
+        "image.robbie_ground_floor": {
+            "state": "2026-07-15T06:40:00+00:00",
+            "attributes": {
+                "friendly_name": "Robbie Ground floor",
+                "entity_picture": "/local/picture-map.svg"
+            }
+        },
+        "sensor.robbie_battery": {
+            "state": "82",
+            "attributes": {
+                "friendly_name": "Robbie Battery",
+                "device_class": "battery",
+                "unit_of_measurement": "%"
+            }
+        },
+        "sensor.robbie_area": {
+            "state": "52.4",
+            "attributes": {
+                "friendly_name": "Robbie Cleaning area",
+                "unit_of_measurement": "m²"
+            }
+        },
+        "sensor.robbie_time": {
+            "state": "64",
+            "attributes": {
+                "friendly_name": "Robbie Cleaning time",
+                "unit_of_measurement": "min"
+            }
+        },
+        "sensor.robbie_last_clean_end": {
+            "state": "2026-07-14T08:10:00+00:00",
+            "attributes": {
+                "friendly_name": "Robbie Last clean end",
+                "device_class": "timestamp"
+            }
+        },
+        "sensor.robbie_error": {
+            "state": "none",
+            "attributes": {
+                "friendly_name": "Robbie Vacuum error"
+            }
+        },
+        "select.robbie_mop_intensity": {
+            "state": "medium",
+            "attributes": {
+                "friendly_name": "Robbie Mop intensity",
+                "options": ["off", "low", "medium", "high"]
+            }
+        },
+        "select.robbie_cleaning_cycles": {
+            "state": "2",
+            "attributes": {
+                "friendly_name": "Robbie Cleaning cycles",
+                "options": ["1", "2", "3"]
+            }
+        },
+        "binary_sensor.robbie_water": {
+            "state": "off",
+            "attributes": {
+                "friendly_name": "Robbie Clean water box",
+                "device_class": "problem"
+            }
+        }
+    },
+    "devices": {
+        "rosie": {
+            "name": "Rosie"
+        },
+        "robbie": {
+            "name": "Robbie"
+        }
+    },
+    "areas": {
+        "kitchen": {
+            "name": "Kitchen"
+        },
+        "living_room": {
+            "name": "Living room"
+        },
+        "bedroom": {
+            "name": "Bedroom"
+        },
+        "hallway": {
+            "name": "Hallway"
+        },
+        "kids_room": {
+            "name": "Kids' room"
+        },
+        "bathroom": {
+            "name": "Bathroom"
+        },
+        "study": {
+            "name": "Study"
+        },
+        "closet": {
+            "name": "Closet"
+        },
+        "laundry": {
+            "name": "Laundry"
+        }
+    },
+    "entities": {
+        "vacuum.rosie": {
+            "device_id": "rosie",
+            "platform": "mqtt"
+        },
+        "vacuum.robbie": {
+            "device_id": "robbie",
+            "platform": "roborock"
+        },
+        "camera.rosie_map_data": {
+            "device_id": "rosie",
+            "platform": "mqtt"
+        },
+        "sensor.rosie_battery": {
+            "device_id": "rosie",
+            "platform": "mqtt"
+        },
+        "sensor.rosie_area": {
+            "device_id": "rosie",
+            "platform": "mqtt"
+        },
+        "sensor.rosie_time": {
+            "device_id": "rosie",
+            "platform": "mqtt"
+        },
+        "sensor.rosie_count": {
+            "device_id": "rosie",
+            "platform": "mqtt"
+        },
+        "sensor.rosie_error": {
+            "device_id": "rosie",
+            "platform": "mqtt"
+        },
+        "sensor.rosie_filter": {
+            "device_id": "rosie",
+            "platform": "mqtt"
+        },
+        "button.rosie_filter_reset": {
+            "device_id": "rosie",
+            "platform": "mqtt"
+        },
+        "sensor.rosie_sensors": {
+            "device_id": "rosie",
+            "platform": "mqtt"
+        },
+        "button.rosie_sensors_reset": {
+            "device_id": "rosie",
+            "platform": "mqtt"
+        },
+        "image.robbie_ground_floor": {
+            "device_id": "robbie",
+            "platform": "roborock"
+        },
+        "sensor.robbie_battery": {
+            "device_id": "robbie",
+            "platform": "roborock"
+        },
+        "sensor.robbie_area": {
+            "device_id": "robbie",
+            "platform": "roborock",
+            "translation_key": "cleaning_area"
+        },
+        "sensor.robbie_time": {
+            "device_id": "robbie",
+            "platform": "roborock",
+            "translation_key": "cleaning_time"
+        },
+        "sensor.robbie_last_clean_end": {
+            "device_id": "robbie",
+            "platform": "roborock",
+            "translation_key": "last_clean_end"
+        },
+        "sensor.robbie_error": {
+            "device_id": "robbie",
+            "platform": "roborock",
+            "translation_key": "vacuum_error"
+        },
+        "select.robbie_mop_intensity": {
+            "device_id": "robbie",
+            "platform": "roborock",
+            "translation_key": "mop_intensity"
+        },
+        "select.robbie_cleaning_cycles": {
+            "device_id": "robbie",
+            "platform": "roborock",
+            "translation_key": "cleaning_cycles"
+        },
+        "binary_sensor.robbie_water": {
+            "device_id": "robbie",
+            "platform": "roborock",
+            "translation_key": "clean_box_empty"
+        }
+    },
+    "commands": {
+        "config/entity_registry/get_entries": [
+            {
+                "result": {
+                    "vacuum.rosie": {
+                        "unique_id": "rosie_vacuum",
+                        "options": {
+                            "vacuum": {
+                                "area_mapping": {
+                                    "kitchen": ["16"],
+                                    "living_room": ["17"],
+                                    "bedroom": ["18"],
+                                    "hallway": ["19"],
+                                    "kids_room": ["20"],
+                                    "bathroom": ["21"],
+                                    "study": ["22"],
+                                    "closet": ["23"],
+                                    "laundry": ["24"]
+                                }
+                            }
+                        }
+                    },
+                    "vacuum.robbie": {
+                        "unique_id": "robbie",
+                        "options": {
+                            "vacuum": {
+                                "area_mapping": {
+                                    "kitchen": ["0_16"],
+                                    "living_room": ["0_17"],
+                                    "bedroom": ["0_18"],
+                                    "hallway": ["0_19"],
+                                    "kids_room": ["0_20"],
+                                    "bathroom": ["0_21"]
+                                }
+                            }
+                        }
+                    },
+                    "camera.rosie_map_data": {
+                        "unique_id": "rosie_camera_MapData"
+                    },
+                    "sensor.rosie_battery": {
+                        "unique_id": "rosie_sensor_battery_level"
+                    },
+                    "sensor.rosie_area": {
+                        "unique_id": "rosie_sensor_CurrentStatisticsCapability_area"
+                    },
+                    "sensor.rosie_time": {
+                        "unique_id": "rosie_sensor_CurrentStatisticsCapability_time"
+                    },
+                    "sensor.rosie_count": {
+                        "unique_id": "rosie_sensor_TotalStatisticsCapability_count"
+                    },
+                    "sensor.rosie_error": {
+                        "unique_id": "rosie_sensor_error"
+                    },
+                    "sensor.rosie_filter": {
+                        "unique_id": "rosie_sensor_ConsumableMonitoringCapability_filter_main"
+                    },
+                    "button.rosie_filter_reset": {
+                        "unique_id": "rosie_button_ConsumableMonitoringCapability_filter_main_reset"
+                    },
+                    "sensor.rosie_sensors": {
+                        "unique_id": "rosie_sensor_ConsumableMonitoringCapability_cleaning_sensor"
+                    },
+                    "button.rosie_sensors_reset": {
+                        "unique_id": "rosie_button_ConsumableMonitoringCapability_cleaning_sensor_reset"
+                    }
+                }
+            }
+        ],
+        "history/history_during_period": [
+            {
+                "result": {
+                    "vacuum.rosie": [
+                        {
+                            "s": "docked",
+                            "lu": 1783659600.0
+                        },
+                        {
+                            "s": "cleaning",
+                            "lu": 1784009520.0
+                        },
+                        {
+                            "s": "returning",
+                            "lu": 1784012760.0
+                        },
+                        {
+                            "s": "docked",
+                            "lu": 1784012880.0
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    "shots": [
+        {
+            "name": "rooms",
+            "width": 500,
+            "card": {
+                "type": "custom:vacuum-status-card",
+                "entity": "vacuum.rosie"
+            },
+            "clicks": [
+                {
+                    "selector": ".room[aria-label^=\"Kitchen\"]"
+                },
+                {
+                    "selector": ".room[aria-label^=\"Hallway\"]",
+                    "at": [0.75, 0.3]
+                }
+            ]
+        },
+        {
+            "name": "cleaning",
+            "width": 500,
+            "card": {
+                "type": "custom:vacuum-status-card",
+                "entity": "vacuum.rosie"
+            },
+            "states": {
+                "vacuum.rosie": {
+                    "state": "cleaning",
+                    "attributes": {
+                        "friendly_name": "Rosie",
+                        "supported_features": 29244,
+                        "fan_speed": "medium",
+                        "fan_speed_list": ["low", "medium", "high", "max"]
+                    }
+                },
+                "sensor.rosie_battery": {
+                    "state": "81",
+                    "attributes": {
+                        "friendly_name": "Rosie Battery",
+                        "device_class": "battery",
+                        "unit_of_measurement": "%"
+                    }
+                },
+                "sensor.rosie_area": {
+                    "state": "126000",
+                    "attributes": {
+                        "friendly_name": "Rosie Cleaned area",
+                        "unit_of_measurement": "cm²"
+                    }
+                },
+                "sensor.rosie_time": {
+                    "state": "840",
+                    "attributes": {
+                        "friendly_name": "Rosie Cleaning time",
+                        "unit_of_measurement": "s"
+                    }
+                }
+            }
+        },
+        {
+            "name": "menus",
+            "width": 500,
+            "card": {
+                "type": "custom:vacuum-status-card",
+                "entity": "vacuum.robbie"
+            }
+        },
+        {
+            "name": "problems",
+            "width": 500,
+            "card": {
+                "type": "custom:vacuum-status-card",
+                "entity": "vacuum.rosie"
+            },
+            "states": {
+                "sensor.rosie_filter": {
+                    "state": "0",
+                    "attributes": {
+                        "friendly_name": "Rosie Filter",
+                        "unit_of_measurement": "min"
+                    }
+                },
+                "sensor.rosie_sensors": {
+                    "state": "0",
+                    "attributes": {
+                        "friendly_name": "Rosie Sensor cleaning",
+                        "unit_of_measurement": "min"
+                    }
+                }
+            },
+            "clicks": [
+                {
+                    "selector": ".pill"
+                }
+            ]
+        },
+        {
+            "name": "compact",
+            "width": 500,
+            "card": {
+                "type": "custom:vacuum-status-card",
+                "entity": "vacuum.rosie",
+                "layout": "compact"
+            },
+            "states": {
+                "vacuum.rosie": {
+                    "state": "cleaning",
+                    "attributes": {
+                        "friendly_name": "Rosie",
+                        "supported_features": 29244,
+                        "fan_speed": "medium",
+                        "fan_speed_list": ["low", "medium", "high", "max"]
+                    }
+                },
+                "sensor.rosie_battery": {
+                    "state": "81",
+                    "attributes": {
+                        "friendly_name": "Rosie Battery",
+                        "device_class": "battery",
+                        "unit_of_measurement": "%"
+                    }
+                },
+                "sensor.rosie_area": {
+                    "state": "126000",
+                    "attributes": {
+                        "friendly_name": "Rosie Cleaned area",
+                        "unit_of_measurement": "cm²"
+                    }
+                },
+                "sensor.rosie_time": {
+                    "state": "840",
+                    "attributes": {
+                        "friendly_name": "Rosie Cleaning time",
+                        "unit_of_measurement": "s"
+                    }
+                }
+            }
+        },
+        {
+            "name": "line",
+            "width": 500,
+            "card": {
+                "type": "custom:vacuum-status-card",
+                "entity": "vacuum.rosie",
+                "layout": "line"
+            },
+            "states": {
+                "vacuum.rosie": {
+                    "state": "cleaning",
+                    "attributes": {
+                        "friendly_name": "Rosie",
+                        "supported_features": 29244,
+                        "fan_speed": "medium",
+                        "fan_speed_list": ["low", "medium", "high", "max"]
+                    }
+                },
+                "sensor.rosie_battery": {
+                    "state": "81",
+                    "attributes": {
+                        "friendly_name": "Rosie Battery",
+                        "device_class": "battery",
+                        "unit_of_measurement": "%"
+                    }
+                },
+                "sensor.rosie_area": {
+                    "state": "126000",
+                    "attributes": {
+                        "friendly_name": "Rosie Cleaned area",
+                        "unit_of_measurement": "cm²"
+                    }
+                },
+                "sensor.rosie_time": {
+                    "state": "840",
+                    "attributes": {
+                        "friendly_name": "Rosie Cleaning time",
+                        "unit_of_measurement": "s"
+                    }
+                },
+                "sensor.rosie_sensors": {
+                    "state": "0",
+                    "attributes": {
+                        "friendly_name": "Rosie Sensor cleaning",
+                        "unit_of_measurement": "min"
+                    }
+                }
+            }
+        },
+        {
+            "name": "narrow",
+            "width": 320,
+            "card": {
+                "type": "custom:vacuum-status-card",
+                "entity": "vacuum.rosie"
+            },
+            "states": {
+                "vacuum.rosie": {
+                    "state": "cleaning",
+                    "attributes": {
+                        "friendly_name": "Rosie",
+                        "supported_features": 29244,
+                        "fan_speed": "medium",
+                        "fan_speed_list": ["low", "medium", "high", "max"]
+                    }
+                },
+                "sensor.rosie_battery": {
+                    "state": "81",
+                    "attributes": {
+                        "friendly_name": "Rosie Battery",
+                        "device_class": "battery",
+                        "unit_of_measurement": "%"
+                    }
+                },
+                "sensor.rosie_area": {
+                    "state": "126000",
+                    "attributes": {
+                        "friendly_name": "Rosie Cleaned area",
+                        "unit_of_measurement": "cm²"
+                    }
+                },
+                "sensor.rosie_time": {
+                    "state": "840",
+                    "attributes": {
+                        "friendly_name": "Rosie Cleaning time",
+                        "unit_of_measurement": "s"
+                    }
+                }
+            }
+        }
+    ]
+}
