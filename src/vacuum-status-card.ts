@@ -34,7 +34,7 @@ import { areaText, durationText, percentText, textWidth, whenText } from "./form
 import type { HassEntity, HomeAssistant } from "./hass";
 import { heightStyle, rowsHeight, validHeight, validRows, wholeRows } from "./list-size";
 import { browserLanguage, translate, translateOwn } from "./localize/localize";
-import { lookDialog, lookHeader, lookMessage, lookPills, lookPlot, lookScroll, markBar, placeDialog, problem } from "./look";
+import { closeBeside, lookDialog, lookHeader, lookMessage, lookPills, lookPlot, lookScroll, markBar, placeDialog, problem } from "./look";
 import { labelsOf } from "./map";
 import type { MapShape } from "./map";
 import { MapSource } from "./map-source";
@@ -1046,7 +1046,13 @@ export class VacuumStatusCard extends LitElement {
             <button class="round" title=${label} aria-label=${label} ?disabled=${!action || this.isAway()} @click=${this.press}>
                 <ha-icon icon=${MAIN_ICONS[action ?? "start"]}></ha-icon>
             </button>
-            <dialog class="look-dialog" @click=${this.dialogClicked} @close=${this.dialogClosed} @hass-action=${this.innerActed}></dialog>`;
+            <dialog
+                class="look-dialog"
+                @pointerdown=${closeBeside}
+                @click=${closeBeside}
+                @close=${this.dialogClosed}
+                @hass-action=${this.innerActed}
+            ></dialog>`;
     }
 
     private readonly openWhole = (): void => {
@@ -1088,14 +1094,6 @@ export class VacuumStatusCard extends LitElement {
         this.renderRoot.querySelector(".look-dialog")?.replaceChildren();
         this.inner = undefined;
         this.renderRoot.querySelector<HTMLElement>(".cover")?.focus();
-    };
-
-    /** A tap on the backdrop, outside the dialog's box, closes it. */
-    private readonly dialogClicked = (event: MouseEvent): void => {
-        const dialog = event.currentTarget as HTMLDialogElement;
-        const box = dialog.getBoundingClientRect();
-        const outside = event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
-        if (event.target === dialog && outside) dialog.close();
     };
 
     /** What the whole card opens, such as the robot's own dialog, takes the place of this one. What it tells the robot doesn't. */

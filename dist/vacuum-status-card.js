@@ -2367,6 +2367,18 @@ function placeDialog(dialog, line) {
   const top = box.top + height <= window.innerHeight - DIALOG_EDGE_PX ? box.top : box.bottom - height;
   dialog.style.top = `${Math.max(top, DIALOG_EDGE_PX)}px`;
 }
+var pressedBeside = /* @__PURE__ */ new WeakSet();
+function closeBeside(event) {
+  const dialog = event.currentTarget;
+  const { clientX: x2, clientY: y3 } = event;
+  const box = dialog.getBoundingClientRect();
+  const beside = event.target === dialog && (x2 < box.left || x2 > box.right || y3 < box.top || y3 > box.bottom);
+  if (event.type === "pointerdown") {
+    pressedBeside[beside ? "add" : "delete"](dialog);
+  } else if (beside && pressedBeside.has(dialog)) {
+    dialog.close();
+  }
+}
 
 // src/map.ts
 var PNG_SIGNATURE = [137, 80, 78, 71, 13, 10, 26, 10];
@@ -3652,13 +3664,6 @@ var VacuumStatusCard = class extends i4 {
       this.inner = void 0;
       this.renderRoot.querySelector(".cover")?.focus();
     };
-    /** A tap on the backdrop, outside the dialog's box, closes it. */
-    this.dialogClicked = (event) => {
-      const dialog = event.currentTarget;
-      const box = dialog.getBoundingClientRect();
-      const outside = event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
-      if (event.target === dialog && outside) dialog.close();
-    };
     /** What the whole card opens, such as the robot's own dialog, takes the place of this one. What it tells the robot doesn't. */
     this.innerActed = (event) => {
       if (event.detail.config.tap_action?.action !== "perform-action") {
@@ -4382,7 +4387,13 @@ var VacuumStatusCard = class extends i4 {
             <button class="round" title=${label} aria-label=${label} ?disabled=${!action || this.isAway()} @click=${this.press}>
                 <ha-icon icon=${MAIN_ICONS[action ?? "start"]}></ha-icon>
             </button>
-            <dialog class="look-dialog" @click=${this.dialogClicked} @close=${this.dialogClosed} @hass-action=${this.innerActed}></dialog>`;
+            <dialog
+                class="look-dialog"
+                @pointerdown=${closeBeside}
+                @click=${closeBeside}
+                @close=${this.dialogClosed}
+                @hass-action=${this.innerActed}
+            ></dialog>`;
   }
   stopFollowing() {
     this.dialogResizes?.disconnect();

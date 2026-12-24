@@ -482,6 +482,26 @@ describe("the small layouts", () => {
         expect(dialog.open).toBe(false);
         expect(dialog.children).toHaveLength(0);
     });
+
+    it("keep the picked rooms when a press in the whole card ends beside it", async () => {
+        const element = await card(ROBOROCK, { layout: "line" });
+        const dialog = one(element, "dialog") as HTMLDialogElement;
+        one(element, ".cover").click();
+        await settled(element);
+        const inner = dialog.querySelector("vacuum-status-card")!;
+        await settled(inner);
+        one(inner, ".rooms button").click();
+        const press = (target: HTMLElement, clientX: number) =>
+            target.dispatchEvent(new PointerEvent("pointerdown", { clientX, bubbles: true, composed: true }));
+        press(one(inner, ".rooms"), 0);
+        dialog.dispatchEvent(new MouseEvent("click", { clientX: 50 }));
+        await settled(inner);
+        expect(dialog.open).toBe(true);
+        expect(all(inner, ".rooms button.on")).toHaveLength(1);
+        press(dialog, 50);
+        dialog.dispatchEvent(new MouseEvent("click", { clientX: 50 }));
+        expect(dialog.open).toBe(false);
+    });
 });
 
 describe("a new state in the house", () => {
