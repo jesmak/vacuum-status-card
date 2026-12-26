@@ -348,6 +348,12 @@ the file the Marketplace installs and is committed to the repository.
 A pull request that adds an integration is welcome, from someone who can test it with their own vacuum. Its entities go in
 `src/companions.ts`, by the translation keys the integration gives them.
 
+## Contributing
+
+Pull requests are welcome. Open them against the `dev` branch, where the work for the next release is collected.
+`main` holds the latest release and moves only when a new one is made, so this README always describes the released
+version.
+
 ## Support
 
 Hey dude! Help me out for a couple of :beers: or a :coffee:!
