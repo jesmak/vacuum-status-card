@@ -313,6 +313,7 @@ it when Home Assistant is set to that language.
 | -------- | ---------- |
 | English  | Up to date |
 | Finnish  | Up to date |
+| German   | Up to date |
 
 A text left out falls back to English, or for most of those under `state` to Home Assistant's word. The
 suction's names, the settings' options and the errors come in Home Assistant's words where the integration has them
