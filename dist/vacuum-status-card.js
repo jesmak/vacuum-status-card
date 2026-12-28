@@ -1,4 +1,4 @@
-/*! vacuum-status-card 1.0.0 | MIT License */
+/*! vacuum-status-card 1.0.1 | MIT License */
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __decorateClass = (decorators, target, key, kind) => {
@@ -1066,7 +1066,7 @@ function roomsOf(hass, registered) {
 }
 
 // src/const.ts
-var CARD_VERSION = "1.0.0";
+var CARD_VERSION = "1.0.1";
 var HISTORY_DAYS = 10;
 var STATISTICS_DAYS = 400;
 var TICK_MS = 6e4;

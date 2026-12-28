@@ -1,6 +1,6 @@
 {
     "name": "vacuum-status-card",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Home Assistant dashboard card for a robot vacuum, with its state, map, rooms to clean, settings, worn parts and buttons",
     "keywords": [
         "home-assistant",
