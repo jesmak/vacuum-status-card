@@ -1167,6 +1167,175 @@ function heightStyle(config, layout) {
   return height === void 0 ? "" : `height: ${height}px`;
 }
 
+// src/localize/languages/de.json
+var de_default = {
+  common: {
+    name: "Staubsaugerstatus",
+    description: "Status, Karte, zu reinigende R\xE4ume, Einstellungen, Verschlei\xDFteile und Tasten eines Saugroboters",
+    map: "Karte",
+    invalid_configuration: "Ung\xFCltige Konfiguration. W\xE4hle einen Saugroboter aus.",
+    invalid_layout: "Ung\xFCltiges layout. Erlaubt sind full, compact oder line.",
+    invalid_icon_mode: "Ung\xFCltiger icon_mode. Erlaubt sind auto oder custom.",
+    invalid_icon_color: "Ung\xFCltige icon_color. Erlaubt sind true oder false.",
+    invalid_hide: "Ung\xFCltiges hide. Es muss eine Liste aus map, rooms, details und settings sein.",
+    invalid_lists: "Ung\xFCltige selects, consumables oder problems. Jede Option muss eine Liste von Entit\xE4ten sein.",
+    invalid_map_rows: "Ung\xFCltige map_rows. Erlaubt ist eine Zahl von 2 bis 12.",
+    invalid_rows: "Ung\xFCltige rows oder height. Die Karte braucht mindestens 2 Zeilen.",
+    no_entity: "Saugroboter nicht gefunden",
+    no_vacuum: "W\xE4hle in den Einstellungen der Karte einen Saugroboter aus",
+    no_map: "Die Karte ist gerade nicht verf\xFCgbar"
+  },
+  when: {
+    today: "heute",
+    yesterday: "gestern",
+    time: "um {clock}",
+    format: "{day} {time}"
+  },
+  duration: {
+    minutes: "{minutes} min",
+    hours: "{hours} h {minutes} min"
+  },
+  state: {
+    cleaning: "Reinigt",
+    docked: "Angedockt",
+    idle: "Unt\xE4tig",
+    paused: "Pausiert",
+    returning: "Kehrt zur Station zur\xFCck",
+    error: "Durch einen Fehler gestoppt",
+    unavailable: "Antwortet nicht"
+  },
+  details: {
+    last: "Zuletzt gereinigt: {when}",
+    last_long_ago: "Letzte Reinigung vor \xFCber {days} Tagen",
+    started: "Gestartet: {when}",
+    link_rooms: "Ordne die R\xE4ume Bereichen zu, um sie hier auszuw\xE4hlen",
+    away: "Das sind die letzten bekannten Informationen"
+  },
+  action: {
+    clean: "Reinigen",
+    clean_all: "Alles reinigen",
+    clean_room: "Raum reinigen",
+    clean_rooms: "{count} R\xE4ume reinigen",
+    pause: "Pausieren",
+    stop: "Stoppen",
+    continue: "Fortsetzen",
+    dock: "Zur Station zur\xFCckkehren",
+    locate: "Staubsauger orten",
+    clear: "Auswahl aufheben"
+  },
+  setting: {
+    suction: "Saugkraft",
+    water: "Wasser",
+    cycles: "Durchg\xE4nge",
+    mode: "Modus"
+  },
+  speed: {
+    off: "Aus",
+    min: "Minimum",
+    low: "Niedrig",
+    medium: "Mittel",
+    high: "Hoch",
+    max: "Max",
+    turbo: "Turbo",
+    quiet: "Leise",
+    silent: "Lautlos",
+    gentle: "Sanft",
+    standard: "Standard",
+    normal: "Normal",
+    balanced: "Ausgewogen",
+    strong: "Stark",
+    auto: "Auto",
+    eco: "Eco"
+  },
+  notice: {
+    error: "Fehler",
+    error_text: "Der Staubsauger meldet einen Fehler.",
+    dock_error: "Fehler der Station",
+    dock_error_text: "Die Station meldet einen Fehler.",
+    missing_one: "Entit\xE4t nicht gefunden",
+    missing_other: "{count} Entit\xE4ten nicht gefunden"
+  },
+  problem: {
+    clean_water: "Wasser leer",
+    clean_water_text: "F\xFClle den Frischwassertank auf.",
+    clean_water_missing: "Kein Frischwassertank",
+    dirty_water: "Schmutzwassertank voll",
+    dirty_water_text: "Leere den Schmutzwassertank.",
+    dirty_water_missing: "Kein Schmutzwassertank",
+    detergent: "Reinigungsmittel leer",
+    detergent_text: "F\xFClle Reinigungsmittel in die Station.",
+    detergent_missing: "Kein Reinigungsmittel",
+    dustbin: "Staubbeh\xE4lter voll",
+    dustbin_text: "Leere den Staubbeh\xE4lter des Staubsaugers.",
+    dustbin_missing: "Kein Staubbeh\xE4lter",
+    dust_bag: "Staubbeutel voll",
+    dust_bag_text: "Wechsle den Staubbeutel der Station.",
+    dust_bag_missing: "Kein Staubbeutel",
+    missing_text: "Setze das Teil wieder ein.",
+    other_text: "Der Sensor meldet ein Problem."
+  },
+  part: {
+    main_brush: "Hauptb\xFCrste wechseln",
+    side_brush: "Seitenb\xFCrste wechseln",
+    filter: "Filter wechseln",
+    sensors: "Sensoren reinigen",
+    mop: "Mopp wechseln",
+    dust_bag: "Staubbeutel wechseln",
+    text: "Die Lebensdauer ist abgelaufen.",
+    sensors_text: "Es ist Zeit, die Sensoren zu reinigen.",
+    other_text: "Es ist Zeit, das Teil zu wechseln oder zu reinigen.",
+    changed: "Als gewechselt markieren",
+    cleaned: "Als gereinigt markieren",
+    done: "Als erledigt markieren"
+  },
+  editor: {
+    layout: "Layout",
+    layout_helper: "Vollst\xE4ndig zeigt die Karte, die R\xE4ume und die Einstellungen. Kompakt zeigt nur den Status, die Probleme und die Tasten. Zeile ist eine einzelne Zeile, die die vollst\xE4ndige Karte \xF6ffnet.",
+    layout_full: "Vollst\xE4ndig",
+    layout_compact: "Kompakt",
+    layout_line: "Zeile",
+    name: "Name",
+    name_helper: "Bleibt das Feld leer, wird der Name des Ger\xE4ts angezeigt. Mit einem Leerzeichen als Inhalt wird der Name ausgeblendet. An seiner Stelle steht dann der Status des Staubsaugers.",
+    icon_mode: "Symbol",
+    icon_mode_auto: "Automatisch",
+    icon_mode_custom: "Benutzerdefiniert",
+    icon: "Benutzerdefiniertes Symbol",
+    icon_helper: "Bleibt das Feld leer, wird kein Symbol angezeigt",
+    icon_color: "Symbol nach Status einf\xE4rben",
+    entity: "Saugroboter",
+    entities: "Entit\xE4ten",
+    entities_helper: "Die Karte versucht, diese Entit\xE4ten automatisch am Ger\xE4t des Staubsaugers zu finden. W\xE4hle eine andere Entit\xE4t oder leere das Feld, wenn die Auswahl falsch ist.",
+    shown: "Angezeigte Details",
+    shown_map: "Karte",
+    shown_rooms: "Zu reinigende R\xE4ume",
+    shown_details: "Letzte und laufende Reinigung",
+    shown_settings: "Saugkraft und andere Einstellungen",
+    map_rows: "H\xF6he der Karte in Zeilen",
+    map_rows_helper: "Bleibt das Feld leer, richtet sich die H\xF6he nach der Form der Karte",
+    interactions: "Interaktionen",
+    tap_action: "Tippen",
+    hold_action: "Halten",
+    double_tap_action: "Doppeltippen"
+  },
+  slot: {
+    map: "Karte",
+    battery: "Batterie",
+    room: "Aktueller Raum",
+    area: "Gereinigte Fl\xE4che",
+    time: "Reinigungsdauer",
+    last_clean: "Ende der letzten Reinigung",
+    count: "Anzahl der Reinigungen",
+    error: "Fehler",
+    dock_error: "Fehler der Station",
+    selects: "Einstellungen",
+    selects_helper: "Bis zu drei Auswahl-Entit\xE4ten, zum Beispiel f\xFCr das Wasser und die Anzahl der Durchg\xE4nge. Die Saugkraft wird immer angezeigt.",
+    consumables: "Verschlei\xDFteile",
+    consumables_helper: "Sensoren f\xFCr die verbleibende Zeit oder den verbleibenden Anteil eines Teils. Die Karte meldet, wenn ein Wert null erreicht.",
+    problems: "Probleme",
+    problems_helper: "Sensoren, die eingeschaltet sind, wenn etwas nicht stimmt"
+  }
+};
+
 // src/localize/languages/en.json
 var en_default = {
   common: {
@@ -1506,7 +1675,7 @@ var fi_default = {
 };
 
 // src/localize/localize.ts
-var FILES = { "./languages/en.json": en_default, "./languages/fi.json": fi_default };
+var FILES = { "./languages/de.json": de_default, "./languages/en.json": en_default, "./languages/fi.json": fi_default };
 var LANGUAGES = Object.fromEntries(
   Object.entries(FILES).map(([path, table]) => [path.replace(/^.*\/|\.json$/g, "").toLowerCase(), table])
 );
