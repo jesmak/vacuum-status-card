@@ -11,11 +11,14 @@ import type { Setting } from "./fixtures";
 /** The width the card is given, as happy-dom lays nothing out. */
 let width = 431;
 
+/** Waits until the card is drawn with its map, whose picture is unpacked outside the event loop and can take any time. */
 async function settled(element: VacuumStatusCard): Promise<void> {
-    for (let round = 0; round < 6; round++) {
+    const { map } = element as unknown as { map: { reading: boolean } };
+    for (let round = 0; round < 6 || map.reading; round++) {
         await new Promise((resolve) => setTimeout(resolve));
         await element.updateComplete;
     }
+    await element.updateComplete;
 }
 
 async function card(setting: Setting = {}, config: Partial<VacuumStatusCardConfig> = {}): Promise<VacuumStatusCard> {
