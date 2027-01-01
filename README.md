@@ -49,8 +49,8 @@ on it. No other integration or card is needed for that.
 
 ### With the Marketplace
 
-1. Open Settings › Marketplace, choose Add from link and paste `https://github.com/jesmak/vacuum-status-card`
-2. Open Vacuum status card in the Marketplace and choose Install
+1. Open Settings › Marketplace and search for Vacuum status card
+2. Open it and choose Install
 3. Refresh your browser
 
 ### Manual
@@ -81,7 +81,7 @@ Every option but `rows` and `height` can be set in the card's visual editor.
 | `consumables`       | list    | Sensors of what a wearing part has left, in place of those found                                                                |                                           |
 | `problems`          | list    | Sensors that are on when something is wrong, in place of those found                                                            |                                           |
 | `rows`              | number  | The full card's height in a dashboard's rows, for a view without a layout tab. See [Sizes](#sizes)                              |                                           |
-| `height`            | string  | The full card's height as a CSS length, such as `400px`, in place of `rows`                                                     |                                           |
+| `height`            | number  | The full card's height in pixels, 120 or more, for a dashboard fitted by the pixel. `rows` is used instead when both are set    |                                           |
 | `tap_action`        | action  | What a tap on the icon or the state does, as a [Home Assistant action](https://www.home-assistant.io/dashboards/actions/)       | `action: more-info`                       |
 | `hold_action`       | action  | What a hold on them does                                                                                                        | `action: none`                            |
 | `double_tap_action` | action  | What a double tap on them does                                                                                                  | `action: none`                            |
@@ -369,6 +369,6 @@ MIT, see [LICENSE](LICENSE).
 [release-date-shield]: https://img.shields.io/github/release-date/jesmak/vacuum-status-card?style=for-the-badge
 [releases]: https://github.com/jesmak/vacuum-status-card/releases
 [downloads-shield]: https://img.shields.io/github/downloads/jesmak/vacuum-status-card/total.svg?style=for-the-badge
-[marketplace-shield]: https://img.shields.io/badge/Marketplace-Custom-orange.svg?style=for-the-badge
+[marketplace-shield]: https://img.shields.io/badge/Marketplace-Default-green.svg?style=for-the-badge
 [marketplace]: https://my.home-assistant.io/redirect/marketplace_repository/?owner=jesmak&repository=vacuum-status-card&category=plugin
 [license-shield]: https://img.shields.io/github/license/jesmak/vacuum-status-card.svg?style=for-the-badge
